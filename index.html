@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumiPlay — Official Download | Ad-Free Android Anime App</title>
+  <meta name="description" content="Download LumiPlay APK for Android. Watch and download anime with a Liquid Glass UI, native Media3 player, multi-dub support, and zero ads." />
+  <meta name="theme-color" content="#060913" />
+  <style>
+    :root {
+      --bg: #060913;
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-strong: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #f3f6fc;
+      --muted: #9aa7c0;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(139, 92, 246, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.10), transparent 50%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Navbar */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--glass);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 42px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #d8e2f3;
+    }
+
+    .pill.green {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 25%, #67e8f9 65%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 26px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      box-shadow: 0 12px 30px rgba(6, 182, 212, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(139, 92, 246, 0.42);
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .meta-info {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .secondary-links {
+      margin-top: 8px;
+      display: flex;
+      gap: 16px;
+      font-size: 0.86rem;
+    }
+
+    .secondary-links a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .secondary-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    /* Screenshots Gallery */
+    .gallery-wrap {
+      margin-bottom: 44px;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+
+    .shot-card {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(6, 182, 212, 0.5);
+    }
+
+    .shot-card img {
+      height: 320px;
+      width: auto;
+      border-radius: 13px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .shot-card.wide img {
+      height: 230px;
+    }
+
+    .shot-label {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* Features Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Install Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span>LumiPlay</span>
+      </div>
+      <a class="nav-link" href="https://github.com/ahmedsamir25032007-cmyk/LumiPlay-Releases" target="_blank" rel="noopener">GitHub Releases</a>
+    </nav>
+
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill green">100% Ad-Free</span>
+        <span class="pill" id="pill-version">Version v1.4</span>
+        <span class="pill" id="pill-size">~9.15 MB APK</span>
+        <span class="pill">Android 7.0+</span>
+      </div>
+      <h1>LumiPlay</h1>
+      <p class="tagline">Your anime. Your space. Your way. Stream, download, and watch offline in a zero-lag Liquid Glass Android player.</p>
+
+      <div class="cta-group">
+        <a id="download-btn" class="btn-download" href="https://github.com/ahmedsamir25032007-cmyk/LumiPlay-Releases/releases/latest">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="download-label">Download LumiPlay APK</span>
+        </a>
+        <div class="meta-info" id="release-meta">Direct official APK download • No GitHub account required</div>
+        <div class="secondary-links">
+          <a href="https://github.com/ahmedsamir25032007-cmyk/LumiPlay-Releases/releases" target="_blank" rel="noopener">All Versions</a>
+          <span>•</span>
+          <a href="https://github.com/ahmedsamir25032007-cmyk/LumiPlay-Releases/issues" target="_blank" rel="noopener">Report an Issue</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-wrap">
+      <h2 class="section-title">App Preview</h2>
+      <p class="section-sub">Swipe sideways to explore the interface — tap any screenshot to view full screen.</p>
+      <div class="gallery">
+        <div class="shot-card" onclick="openLightbox('screenshots/01_home.jpg')">
+          <img src="screenshots/01_home.jpg" alt="Home Screen" loading="lazy" />
+          <div class="shot-label">Home & Discovery</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/02_details.jpg')">
+          <img src="screenshots/02_details.jpg" alt="Anime Details" loading="lazy" />
+          <div class="shot-label">Details & Seasons</div>
+        </div>
+        <div class="shot-card wide" onclick="openLightbox('screenshots/03_player_hud.jpg')">
+          <img src="screenshots/03_player_hud.jpg" alt="Liquid Glass Player HUD" loading="lazy" />
+          <div class="shot-label">Liquid Glass Player HUD</div>
+        </div>
+        <div class="shot-card wide" onclick="openLightbox('screenshots/04_offline_episodes.jpg')">
+          <img src="screenshots/04_offline_episodes.jpg" alt="In-Player Episodes Sheet" loading="lazy" />
+          <div class="shot-label">In-Player Season & Episodes</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/05_downloads.png')">
+          <img src="screenshots/05_downloads.png" alt="Downloads Manager" loading="lazy" />
+          <div class="shot-label">Downloads Manager</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/06_genres.jpg')">
+          <img src="screenshots/06_genres.jpg" alt="Genres Screen" loading="lazy" />
+          <div class="shot-label">Genres & Curated Picks</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/07_notes.jpg')">
+          <img src="screenshots/07_notes.jpg" alt="Anime Notes" loading="lazy" />
+          <div class="shot-label">Personal Anime Notes</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Why LumiPlay?</h2>
+      <p class="section-sub">Crafted for speed, clarity, and distraction-free anime watching.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Liquid Glass UI</h3>
+          <p>Refined dark-glass cards, translucent pills, and smooth water-ripple touch feedback built with Jetpack Compose.</p>
+        </div>
+        <div class="card">
+          <h3>Pro Native Video Player</h3>
+          <p>Powered by Media3 ExoPlayer with swipe brightness & volume gestures, +85s Skip Intro, 0.25x–3.0x speed, and auto-resume.</p>
+        </div>
+        <div class="card">
+          <h3>In-Player Episode Switcher</h3>
+          <p>Switch episodes or jump across downloaded and online seasons right inside the player with zero orientation flicker.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Source & Hindi Dub</h3>
+          <p>Unified anime catalog with fast local caching, multi-audio track switching, and embedded subtitle selection.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Offline Downloads</h3>
+          <p>Background download engine with pause/resume, live notification progress, grouped series library, and batch delete.</p>
+        </div>
+        <div class="card">
+          <h3>Lightweight & Ad-Free</h3>
+          <p>Optimized to ~9.15 MB with zero pop-ups, zero trackers, personal Anime Notes, and optional Firebase cloud sync.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">How to Install</h2>
+      <p class="section-sub">Takes less than 30 seconds on any Android phone.</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Download APK</h3>
+          <p>Tap the <strong>Download LumiPlay APK</strong> button at the top of this page to save the installer file.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Allow Installation</h3>
+          <p>Open the downloaded <code>.apk</code> file and tap <strong>Allow from this source</strong> if Android prompts you.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Start Watching</h3>
+          <p>Open LumiPlay, allow notifications for download progress bars, and enjoy ad-free anime.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Created by <strong>Samir Ahmed Sardar</strong> • <a href="mailto:ahmedsamir25032007@gmail.com">ahmedsamir25032007@gmail.com</a></p>
+      <p style="margin-top:6px;">Install APK files only from this official website or the verified GitHub Releases page.</p>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Screenshot Preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    (async function loadLatestRelease() {
+      try {
+        const res = await fetch("https://api.github.com/repos/ahmedsamir25032007-cmyk/LumiPlay-Releases/releases/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+        const tag = data.tag_name || "v1.4";
+        document.getElementById("pill-version").textContent = "Version " + tag;
+
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const apk = assets.find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+        if (apk && apk.browser_download_url) {
+          const mb = (apk.size / (1024 * 1024)).toFixed(2);
+          document.getElementById("download-btn").href = apk.browser_download_url;
+          document.getElementById("download-label").textContent = "Download LumiPlay " + tag + " (" + mb + " MB)";
+          document.getElementById("pill-size").textContent = mb + " MB APK";
+          document.getElementById("release-meta").textContent = "File: " + apk.name + " • Direct official download";
+        }
+      } catch (e) {
+        // Keep safe fallback link to latest release page
+      }
+    })();
+  </script>
+</body>
+</html>
